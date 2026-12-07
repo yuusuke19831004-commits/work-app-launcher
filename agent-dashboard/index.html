@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>エージェント</title>
+<meta name="apple-mobile-web-app-title" content="エージェント">
+<link rel="apple-touch-icon" sizes="180x180" href="/work-app-launcher/agent-dashboard/icon-v1-180.png">
+<link rel="icon" href="/work-app-launcher/agent-dashboard/icon-v1-180.png">
+<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;padding:40px 20px;background:#6b5b8a;color:#fff;text-align:center}a{color:#f1e6ff;font-size:18px}img{width:120px;border-radius:26px}</style>
+</head>
+<body>
+<img src="icon-v1-180.png" alt="">
+<p id="msg">エージェント ダッシュボードを開いています…</p>
+<p><a id="go" href="https://claude.ai/artifact/7DNhNCwJ7DHPKkPVVoKQzD">ダッシュボードを開く</a></p>
+<script>
+if (location.search.indexOf('add') >= 0) {
+  document.getElementById('msg').textContent = 'ここで「共有」→「ホーム画面に追加」を押してください。';
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+} else {
+  setTimeout(function () { location.replace(document.getElementById('go').href); }, 300);
+}
+</script>
+</body>
+</html>
