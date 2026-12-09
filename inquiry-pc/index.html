@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>問い合わせPC</title>
+<meta name="apple-mobile-web-app-title" content="問い合わせPC">
+<link rel="apple-touch-icon" sizes="180x180" href="/work-app-launcher/inquiry/icon-v3-180.png">
+<link rel="icon" href="/work-app-launcher/inquiry/icon-v3-180.png">
+<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;padding:40px 20px;background:#0c2447;color:#fff;text-align:center}a{color:#8ab4f8;font-size:18px}img{width:120px;border-radius:26px}</style>
+</head>
+<body>
+<img src="../icon-v3-180.png" alt="">
+<p id="msg">問い合わせ（PC配置）を開いています…</p>
+<p><a id="go" href="https://script.google.com/macros/s/AKfycbwgVmSvBNpe6Faqeo1k5fV8KoFxrpoHXP5bx1KpbjrQDc5m09IwVOzZBLhfzkD3N0Ik/exec?pc=1">アプリを開く</a></p>
+<script>
+if (location.search.indexOf('add') >= 0) {
+  // 登録用: 移動せず、ここで「共有 → ホーム画面に追加」を押す。URLから「?add」を消して、登録されるURLを普通の入口にする。
+  document.getElementById('msg').textContent = 'ここで「共有」→「ホーム画面に追加」を押してください。';
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+} else {
+  setTimeout(function () { location.replace(document.getElementById('go').href); }, 300);
+}
+</script>
+</body>
+</html>
